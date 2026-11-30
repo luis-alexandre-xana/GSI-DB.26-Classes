@@ -16,5 +16,45 @@ CREATE TABLE discog.musica(
     original    INT             NULL                --> a ultima linha não tem ,
 );
 
-SELECT * FROM INFORMATION_SCHEMA.TABLES t WHERE t.TABLE_NAME = 'musica';
+SELECT * FROM INFORMATION_SCHEMA.TABLES t WHERE t.TABLE_SCHEMA = 'discog'; -- verifica as tabelas existentes no SCHEMA 'discog'
 SELECT * FROM INFORMATION_SCHEMA.COLUMNS c WHERE c.TABLE_NAME = 'musica';
+
+IF OBJECT_ID('discog.artista', 'U') IS NULL
+    CREATE TABLE discog.artista(
+        id      INT         NOT NULL,
+        origem  VARCHAR(3)  NULL
+    )
+ELSE
+    PRINT 'já existe';
+
+-- Se a tabela estiver errada, pode apagar-se com DROP
+IF OBJECT_ID('discog.artista', 'U') IS NOT NULL
+    DROP TABLE discog.artista
+ELSE
+    PRINT 'não existe';
+/*
+ * MUITO IMPORTANTE:
+ * as instruções em SQL SÃO IRREVERSIVEIS
+ * ou seja, uma vez executadas não podem ser invertidas sem o comando contrário 
+ * ex.>
+ * o DROP a uma tabela só pode ser corrigido com um CREATE
+ */
+
+ SELECT * FROM discog.artista;
+
+ ALTER TABLE discog.artista ADD
+    estilo  VARCHAR(25) NULL;
+
+SELECT * FROM INFORMATION_SCHEMA.COLUMNS c WHERE c.TABLE_NAME = 'artista ';    
+
+INSERT INTO discog.artista 
+    VALUES(1,'PT','Blues');
+
+SELECT * FROM discog.artista;    
+
+DELETE FROM discog.artista -- > apaga TODAS as linhas da tabela
+/* 
+ * NOTA IMPORTANTE:
+ * Tal como acontece no DROP, o DELETE É IRREVERSIVEL
+ * ou seja, as linhas apagadas só podem ser recuperadas com INSERT
+ */
